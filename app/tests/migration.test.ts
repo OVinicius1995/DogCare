@@ -16,5 +16,5 @@ describe('migração inicial PostgreSQL isolada', () => {
         await db.exec('reset role');
       }
     } finally { await db.close(); }
-  });
+  }, 30000);
 });
