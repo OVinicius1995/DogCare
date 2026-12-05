@@ -17,13 +17,15 @@ npm run preview
 ```
 O app inicial não exige credenciais. Para histórias futuras, copiar .env.example para .env.local e preencher somente URL e chave publicável do Supabase de teste. Nunca usar service_role ou segredo no frontend. Não utilizar dados reais.
 ## Ambientes
-Dev: local Vite. Teste: Vitest local e futuro Supabase isolado, somente dados fictícios. Produção: Cloudflare Pages e Supabase dedicados, somente após PO autorizar. Docker não foi encontrado no PATH; instalação do Supabase local ou provisionamento de projeto gratuito de teste ainda depende de infraestrutura disponível.
+Dev: local Vite. Teste: Vitest local e Supabase isolado, somente dados fictícios. Produção: Cloudflare Pages e Supabase dedicados, somente após PO autorizar. Docker não foi encontrado no PATH; os testes locais usam PGlite e o projeto remoto gratuito está provisionado.
 ## Release e rollback (planejado)
 Executar CI e testes de segurança/QA; aprovar custos e backup antes de produção. Cloudflare Pages: raiz app, build npm run build, saída dist, Node 24. Não conectar publicação automática sem autorização. Em caso de falha, retornar ao último deploy aprovado; migrações de banco exigem estratégia forward-fix ou restauração testada, sem perda de reservas. PO autorizou branches de desenvolvimento, commits e pushes nessas branches; merge na main e deploy exigem autorização específica.
 ## Testes HU04 (05/12/2026)
 - npm lint, Vitest (2 testes), TypeScript e Vite build: aprovados após incluir tipos Node no TS.
 - PostgreSQL embarcado PGlite isolado em memória: migration executada; acesso anon/authenticated negado. Não substitui Supabase real.
 - WebKit: tela inicial renderizou sem overflow horizontal em 320×568, 375×667, 390×844, 430×932, 768×1024, 1366×768 e 1920×1080.
-- CI workflow criado; execução no GitHub pendente de autorização para enviar alterações. Nenhum deploy.
+- CI workflow criado; primeira execução no GitHub aprovada. Nenhum deploy.
 - npm informou depreciação da versão ESLint 9 instalada; verificar compatibilidade de atualização em etapa posterior.
-- Docker não encontrado no PATH; ambiente Supabase real de testes pendente. Usar dois projetos separados quando autorizados, sem faturamento.
+- Docker não encontrado no PATH; ambiente Supabase real de testes disponível. Usar dois projetos separados quando autorizados, sem faturamento.
+## Ambiente Supabase de teste — São Paulo
+Projeto dogcare (wqmxmximduuihihmuioc), organização DogCare, plano Free e região sa-east-1. Migração foundation aplicada remotamente (20261205190614); versão 1, RLS ativo, privilégios de anon/authenticated negados. Advisor INFO sem políticas na tabela interna: intencional. Projeto antigo Oregon excluído pelo PO; a listagem da organização confirma apenas o projeto de São Paulo. Configure app/.env.local com URL e chave publicável do projeto de teste; nunca versionar o arquivo. CI #1 passou na branch develop/hu04-fundacao.
