@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme { --color-petrol: #14555f; --color-accent: #087f8c; }
+body { margin:0; background:#edf8f8; color:#173e43; font-family:system-ui,sans-serif; }
+:focus-visible { outline:3px solid #14555f; outline-offset:3px; }

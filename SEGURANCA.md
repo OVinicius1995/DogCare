@@ -1,0 +1,3 @@
+# Segurança DogCare
+Diretrizes homologadas: HTTPS, autenticação segura, RLS por proprietário e papel, validação no servidor, proteção IDOR/forced browsing/parameter tampering/open redirect, não confiar em preço ou papel enviado pelo cliente; nenhum segredo no Git ou frontend. JWT não substitui criptografia. Minimizar PII, sem dados reais em teste, sem PII nos logs, arquivos privados.
+HU04: .gitignore protege .env locais, exemplo contém somente parâmetros vazios; cliente Supabase usa chave publicável e falha se não configurado. Migração inicial cria schema privado sem dados pessoais; permissões revogadas. Controles de domínio, auth, backup/restore e testes de autorização nas respectivas HUs, não alegar segurança validada antes disso.
